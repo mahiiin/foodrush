@@ -1,0 +1,1041 @@
+/* ============================================================
+   FoodRush — "Street Food" Design System
+   Night-market neon on butcher paper.
+   Flat. High-contrast. Single accent.
+   ============================================================ */
+
+/* ===== GOOGLE FONTS ===== */
+@import url('https://fonts.googleapis.com/css2?family=Bowlby+One&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;0,9..40,700;1,9..40,400&display=swap');
+
+/* ===== DESIGN TOKENS ===== */
+:root {
+  /* — Colors — */
+  --color-primary:    #1A0F05;   /* Headlines, core text                  */
+  --color-secondary:  #7A6A54;   /* Borders, captions, metadata           */
+  --color-tertiary:   #F23C3C;   /* ONE interaction driver per screen     */
+  --color-neutral:    #F5E9CF;   /* Page foundation                       */
+  --color-surface:    #FCF3DC;   /* Cards & elevated surfaces             */
+  --color-on-primary: #FCF3DC;   /* Text/icons on dark fills              */
+
+  /* — Typography — */
+  --font-display:     'Bowlby One', cursive;
+  --font-body:        'DM Sans', sans-serif;
+
+  /* — Rounded — */
+  --radius-sm:  4px;
+  --radius-md:  8px;
+  --radius-lg:  14px;
+
+  /* — Spacing — */
+  --sp-sm:  8px;
+  --sp-md:  16px;
+  --sp-lg:  32px;
+  --sp-xl:  64px;
+
+  /* — Border — */
+  --border: 1.5px solid #7A6A54;
+}
+
+/* ===== RESET ===== */
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+/* ===== BASE ===== */
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: var(--font-body);
+  background-color: var(--color-neutral);
+  color: var(--color-primary);
+  font-size: 1rem;
+  line-height: 1.55;
+}
+
+h1, h2, h3 {
+  font-family: var(--font-display);
+  font-weight: 400;
+  color: var(--color-primary);
+  letter-spacing: -0.01em;
+  line-height: 1.1;
+}
+
+a {
+  text-decoration: none;
+  color: inherit;
+}
+
+hr {
+  display: none;
+}
+
+img {
+  display: block;
+  max-width: 100%;
+}
+
+/* ============================================================
+   BUTTON — PRIMARY
+   Reserve for exactly one call-to-action per section.
+   ============================================================ */
+button,
+input[type="submit"] {
+  font-family: var(--font-body);
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  cursor: pointer;
+  border: none;
+  outline: none;
+  background-color: var(--color-tertiary);
+  color: var(--color-on-primary);
+  padding: 12px 20px;
+  border-radius: var(--radius-md);
+  transition: opacity 0.18s ease, transform 0.18s ease;
+}
+
+button:hover,
+input[type="submit"]:hover {
+  opacity: 0.88;
+  transform: translateY(-2px);
+}
+
+button:active,
+input[type="submit"]:active {
+  transform: translateY(0);
+  opacity: 1;
+}
+
+/* ============================================================
+   NAVIGATION
+   ============================================================ */
+nav {
+  background: var(--color-surface);
+  border-bottom: var(--border);
+  position: sticky;
+  top: 0;
+  z-index: 999;
+  padding: 0 var(--sp-xl);
+}
+
+nav > table {
+  width: 100% !important;
+  border: none !important;
+}
+
+nav > table td {
+  padding: 18px 0 !important;
+  border: none !important;
+  background: transparent !important;
+}
+
+/* Brand wordmark */
+nav > table td:first-child b {
+  font-family: var(--font-display);
+  font-size: 1.5rem;
+  font-weight: 400;
+  color: var(--color-primary);
+  letter-spacing: -0.01em;
+  display: inline-block;
+}
+
+/* Nav links row */
+nav td[align="right"] {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 2px;
+  flex-wrap: wrap;
+}
+
+nav a {
+  font-family: var(--font-body);
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--color-primary);
+  padding: 7px 14px;
+  border-radius: var(--radius-sm);
+  transition: color 0.18s ease, background 0.18s ease;
+  white-space: nowrap;
+  display: inline-block;
+}
+
+nav a:hover {
+  color: var(--color-tertiary);
+  background: rgba(242, 60, 60, 0.07);
+}
+
+nav hr { display: none; }
+
+/* ============================================================
+   HERO SECTION
+   Flat — no gradient. Neutral page foundation.
+   ============================================================ */
+section#home {
+  background: var(--color-neutral);
+  padding: var(--sp-xl) var(--sp-xl) 72px;
+  text-align: center;
+  border-bottom: var(--border);
+}
+
+section#home br:first-child { display: none; }
+
+section#home h1 {
+  font-family: var(--font-display);
+  font-size: 4.5rem;
+  font-weight: 400;
+  letter-spacing: -0.01em;
+  color: var(--color-primary);
+  margin-bottom: var(--sp-md);
+  line-height: 1.05;
+}
+
+section#home h2 {
+  font-family: var(--font-body);
+  font-size: 1.1rem;
+  font-weight: 400;
+  color: var(--color-secondary);
+  margin-bottom: var(--sp-lg);
+  letter-spacing: 0;
+  line-height: 1.55;
+}
+
+section#home p {
+  font-size: 1rem;
+  color: var(--color-secondary);
+  max-width: 600px;
+  margin: 0 auto 18px;
+  line-height: 1.65;
+}
+
+section#home p[align="center"]:last-of-type {
+  margin-bottom: 0;
+}
+
+/* Only the FIRST hero button gets tertiary — outline for secondary */
+section#home a:nth-child(1) button {
+  background: var(--color-tertiary);
+  color: var(--color-on-primary);
+}
+
+section#home a:nth-child(3) button {
+  background: transparent;
+  color: var(--color-primary);
+  border: 1.5px solid var(--color-primary);
+}
+
+section#home a:nth-child(3) button:hover {
+  background: var(--color-primary);
+  color: var(--color-on-primary);
+}
+
+section#home hr { display: none; }
+
+/* ============================================================
+   ABOUT SECTION
+   ============================================================ */
+section#about {
+  background: var(--color-surface);
+  padding: var(--sp-xl) var(--sp-xl);
+  border-bottom: var(--border);
+}
+
+section#about br:first-child { display: none; }
+
+section#about h2 {
+  font-size: 2.4rem;
+  text-align: center;
+  margin-bottom: var(--sp-md);
+}
+
+section#about > p[align="center"] {
+  text-align: center;
+  color: var(--color-secondary);
+  max-width: 640px;
+  margin: 0 auto var(--sp-lg);
+}
+
+section#about table {
+  width: 68% !important;
+  border-collapse: collapse !important;
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  margin: 0 auto !important;
+  border: var(--border) !important;
+  display: table;
+  background: var(--color-surface);
+}
+
+section#about table caption {
+  font-family: var(--font-display);
+  font-size: 1.1rem;
+  color: var(--color-primary);
+  padding: 18px;
+  background: var(--color-neutral);
+  caption-side: top;
+  text-align: center;
+  border-bottom: var(--border);
+}
+
+section#about table tr:first-child th {
+  background: var(--color-primary) !important;
+  color: var(--color-on-primary) !important;
+  padding: 14px 20px !important;
+  font-family: var(--font-body);
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  border: none !important;
+  text-align: left;
+}
+
+section#about table tr {
+  border-bottom: 1.5px solid #E2D5B8;
+  transition: background 0.15s ease;
+}
+
+section#about table tr:last-child {
+  border-bottom: none;
+}
+
+section#about table tr:not(:first-child):hover {
+  background: var(--color-neutral) !important;
+}
+
+section#about table td {
+  padding: 14px 22px !important;
+  border: none !important;
+  font-size: 0.95rem;
+  color: var(--color-primary);
+  background: transparent;
+}
+
+section#about table tr:nth-child(even) td {
+  background: rgba(245, 233, 207, 0.4);
+}
+
+section#about hr { display: none; }
+
+/* ============================================================
+   SECTION HEADING SHARED
+   ============================================================ */
+section#best-sellers,
+section#best-restaurants,
+section#top-restaurants,
+section#contact {
+  padding: var(--sp-xl) var(--sp-xl);
+  border-bottom: var(--border);
+}
+
+section#best-sellers   { background: var(--color-neutral); }
+section#best-restaurants { background: var(--color-surface); }
+section#top-restaurants  { background: var(--color-neutral); }
+section#contact          { background: var(--color-surface); }
+
+section h2 {
+  font-size: 2.4rem;
+  text-align: center;
+  margin-bottom: var(--sp-sm);
+}
+
+/* Accent underline rule on every h2 */
+section h2::after {
+  content: '';
+  display: block;
+  width: 40px;
+  height: 3px;
+  background: var(--color-tertiary);
+  margin: 10px auto 0;
+  border-radius: 2px;
+}
+
+section > p[align="center"] {
+  text-align: center;
+  color: var(--color-secondary);
+  font-size: 0.95rem;
+  margin-bottom: var(--sp-lg);
+  margin-top: 12px;
+}
+
+section > br:first-child { display: none; }
+section > hr { display: none; }
+
+/* ============================================================
+   FOOD ITEM CARDS — BEST SELLERS
+   ============================================================ */
+section#best-sellers > table[width="90%"] {
+  width: 100% !important;
+  border: none !important;
+  border-collapse: separate !important;
+  border-spacing: 0 !important;
+  margin: 0 auto !important;
+  display: flex !important;
+}
+
+section#best-sellers > table[width="90%"] > tbody {
+  display: flex;
+  width: 100%;
+  gap: var(--sp-lg);
+}
+
+section#best-sellers > table[width="90%"] > tbody > tr {
+  display: flex;
+  width: 100%;
+  gap: var(--sp-lg);
+}
+
+section#best-sellers > table > tbody > tr > td {
+  flex: 1;
+  padding: 0 !important;
+  border: none !important;
+  display: block;
+}
+
+/* Card */
+section#best-sellers > table > tbody > tr > td > table {
+  width: 100% !important;
+  border: var(--border) !important;
+  border-collapse: separate !important;
+  background: var(--color-surface);
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+  height: 100%;
+}
+
+section#best-sellers > table > tbody > tr > td > table:hover {
+  transform: translateY(-4px);
+  box-shadow: 4px 4px 0px var(--color-secondary);
+}
+
+section#best-sellers > table > tbody > tr > td > table td {
+  border: none !important;
+  padding: 12px 16px !important;
+}
+
+/* Image */
+section#best-sellers > table > tbody > tr > td > table tr:first-child td {
+  padding: 0 !important;
+}
+
+section#best-sellers > table > tbody > tr > td > table tr:first-child td img {
+  width: 100% !important;
+  height: 175px !important;
+  object-fit: cover !important;
+  display: block;
+}
+
+/* Title */
+section#best-sellers > table > tbody > tr > td > table tr:nth-child(2) td {
+  font-family: var(--font-display);
+  font-size: 1.05rem;
+  color: var(--color-primary);
+  text-align: center;
+  padding-top: 16px !important;
+  border-top: var(--border) !important;
+}
+
+/* Description */
+section#best-sellers > table > tbody > tr > td > table tr:nth-child(3) td small {
+  font-size: 0.88rem;
+  color: var(--color-secondary);
+  line-height: 1.55;
+  display: block;
+  text-align: center;
+}
+
+/* Rating + Price */
+section#best-sellers > table > tbody > tr > td > table tr:nth-child(4) td {
+  text-align: center;
+  font-size: 0.88rem;
+  color: var(--color-secondary);
+  border-top: 1.5px solid #E2D5B8 !important;
+  border-bottom: 1.5px solid #E2D5B8 !important;
+}
+
+section#best-sellers > table > tbody > tr > td > table tr:nth-child(4) td b {
+  font-family: var(--font-display);
+  font-size: 1rem;
+  color: var(--color-primary);
+}
+
+/* Button row */
+section#best-sellers > table > tbody > tr > td > table tr:last-child td {
+  text-align: center;
+  padding: 16px !important;
+}
+
+section#best-sellers button {
+  background: var(--color-tertiary);
+  color: var(--color-on-primary);
+  padding: 12px 20px;
+  border-radius: var(--radius-md);
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  border: none;
+  cursor: pointer;
+  font-family: var(--font-body);
+  transition: opacity 0.18s ease, transform 0.18s ease;
+}
+
+section#best-sellers button:hover {
+  opacity: 0.88;
+  transform: translateY(-2px);
+}
+
+/* ============================================================
+   RESTAURANT CARDS — BEST RESTAURANTS
+   ============================================================ */
+section#best-restaurants > table[width="90%"] {
+  width: 100% !important;
+  border: none !important;
+  border-collapse: separate !important;
+  border-spacing: 0 !important;
+  margin: 0 auto !important;
+  display: flex !important;
+}
+
+section#best-restaurants > table[width="90%"] > tbody {
+  display: flex;
+  width: 100%;
+  gap: var(--sp-lg);
+}
+
+section#best-restaurants > table > tbody > tr {
+  display: flex;
+  width: 100%;
+  gap: var(--sp-lg);
+}
+
+section#best-restaurants > table > tbody > tr > td {
+  flex: 1;
+  padding: 0 !important;
+  border: none !important;
+  display: block;
+}
+
+/* Card */
+section#best-restaurants > table > tbody > tr > td > table {
+  width: 100% !important;
+  border: var(--border) !important;
+  border-collapse: separate !important;
+  background: var(--color-surface);
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+  height: 100%;
+}
+
+section#best-restaurants > table > tbody > tr > td > table:hover {
+  transform: translateY(-4px);
+  box-shadow: 4px 4px 0px var(--color-secondary);
+}
+
+section#best-restaurants > table > tbody > tr > td > table td {
+  border: none !important;
+  padding: 10px 14px !important;
+}
+
+/* Header name row */
+section#best-restaurants > table > tbody > tr > td > table tr:first-child td {
+  background: var(--color-primary) !important;
+  color: var(--color-on-primary) !important;
+  text-align: center;
+  font-family: var(--font-display);
+  font-size: 1rem;
+  font-weight: 400;
+  padding: 14px !important;
+  letter-spacing: -0.01em;
+}
+
+/* Image */
+section#best-restaurants > table > tbody > tr > td > table tr:nth-child(2) td {
+  padding: 0 !important;
+}
+
+section#best-restaurants > table > tbody > tr > td > table tr:nth-child(2) td img {
+  width: 100% !important;
+  height: 148px !important;
+  object-fit: cover !important;
+  display: block;
+}
+
+/* Info */
+section#best-restaurants > table > tbody > tr > td > table tr:nth-child(3) td {
+  text-align: center;
+  font-size: 0.82rem;
+  color: var(--color-secondary);
+  line-height: 1.8;
+  border-bottom: 1.5px solid #E2D5B8 !important;
+  padding-bottom: 10px !important;
+}
+
+/* Description */
+section#best-restaurants > table > tbody > tr > td > table tr:nth-child(4) td {
+  font-size: 0.88rem;
+  color: var(--color-secondary);
+  line-height: 1.6;
+}
+
+/* Button */
+section#best-restaurants > table > tbody > tr > td > table tr:last-child td {
+  text-align: center;
+  padding: 12px 14px 18px !important;
+}
+
+section#best-restaurants button {
+  background: transparent;
+  color: var(--color-primary);
+  border: 1.5px solid var(--color-primary);
+  padding: 10px 20px;
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  border-radius: var(--radius-md);
+  cursor: pointer;
+  font-family: var(--font-body);
+  transition: background 0.18s ease, color 0.18s ease;
+}
+
+section#best-restaurants button:hover {
+  background: var(--color-primary);
+  color: var(--color-on-primary);
+  transform: translateY(-2px);
+}
+
+/* ============================================================
+   TOP RESTAURANTS — RANKED TABLE
+   ============================================================ */
+section#top-restaurants > table[width="85%"] {
+  width: 92% !important;
+  margin: 0 auto !important;
+  border-collapse: collapse !important;
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  border: var(--border) !important;
+  background: var(--color-surface);
+}
+
+section#top-restaurants > table > tbody > tr:first-child th {
+  background: var(--color-primary) !important;
+  color: var(--color-on-primary) !important;
+  padding: 15px 18px !important;
+  font-family: var(--font-body);
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  border: none !important;
+  text-align: center;
+}
+
+section#top-restaurants > table > tbody > tr:not(:first-child) {
+  border-bottom: 1.5px solid #E2D5B8;
+  transition: background 0.15s ease;
+}
+
+section#top-restaurants > table > tbody > tr:not(:first-child):hover {
+  background: var(--color-neutral) !important;
+}
+
+section#top-restaurants > table > tbody > tr:last-child {
+  border-bottom: none;
+}
+
+section#top-restaurants > table > tbody > tr > td {
+  padding: 14px 18px !important;
+  border: none !important;
+  font-size: 0.93rem;
+  text-align: center;
+  color: var(--color-primary);
+  background: transparent;
+}
+
+section#top-restaurants > table > tbody > tr:not(:first-child):hover > td {
+  background: var(--color-neutral) !important;
+}
+
+section#top-restaurants > table > tbody > tr > td:nth-child(2) b {
+  font-family: var(--font-display);
+  font-size: 0.95rem;
+  font-weight: 400;
+  color: var(--color-primary);
+}
+
+section#top-restaurants button {
+  background: var(--color-tertiary);
+  color: var(--color-on-primary);
+  padding: 8px 18px;
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  border: none;
+  border-radius: var(--radius-sm);
+  cursor: pointer;
+  font-family: var(--font-body);
+  transition: opacity 0.18s ease, transform 0.18s ease;
+}
+
+section#top-restaurants button:hover {
+  opacity: 0.85;
+  transform: translateY(-1px);
+}
+
+/* ============================================================
+   CONTACT SECTION
+   ============================================================ */
+section#contact > table[width="50%"] {
+  width: 44% !important;
+  margin: 0 auto var(--sp-lg) !important;
+  border: var(--border) !important;
+  background: var(--color-surface);
+  border-radius: var(--radius-lg);
+  border-collapse: separate !important;
+  overflow: hidden;
+}
+
+section#contact > table[width="50%"] td {
+  border: none !important;
+  padding: 10px 22px !important;
+}
+
+section#contact > table[width="50%"] tr:first-child td {
+  background: var(--color-neutral);
+  border-bottom: var(--border) !important;
+}
+
+section#contact > table[width="50%"] tr:first-child td b {
+  font-family: var(--font-display);
+  font-size: 1.25rem;
+  font-weight: 400;
+  color: var(--color-primary);
+  display: block;
+  padding: 4px 0;
+}
+
+section#contact label {
+  font-family: var(--font-body);
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--color-secondary);
+}
+
+section#contact input[type="text"],
+section#contact input[type="email"],
+section#contact input[type="tel"],
+section#contact textarea {
+  width: 100%;
+  padding: 11px 14px;
+  border: 1.5px solid var(--color-secondary);
+  border-radius: var(--radius-md);
+  font-family: var(--font-body);
+  font-size: 0.95rem;
+  color: var(--color-primary);
+  background: var(--color-neutral);
+  transition: border-color 0.18s ease, background 0.18s ease;
+  outline: none;
+  resize: vertical;
+}
+
+section#contact input[type="text"]:focus,
+section#contact input[type="email"]:focus,
+section#contact input[type="tel"]:focus,
+section#contact textarea:focus {
+  border-color: var(--color-tertiary);
+  background: var(--color-surface);
+}
+
+section#contact input[type="submit"] {
+  background: var(--color-tertiary);
+  color: var(--color-on-primary);
+  border: none;
+  padding: 13px 36px;
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  border-radius: var(--radius-md);
+  cursor: pointer;
+  font-family: var(--font-body);
+  transition: opacity 0.18s ease, transform 0.18s ease;
+}
+
+section#contact input[type="submit"]:hover {
+  opacity: 0.88;
+  transform: translateY(-2px);
+}
+
+/* Contact info table */
+section#contact > table[width="60%"] {
+  width: 58% !important;
+  margin: 0 auto !important;
+  border-collapse: collapse !important;
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  border: var(--border) !important;
+  background: var(--color-surface);
+}
+
+section#contact > table[width="60%"] tr:first-child th {
+  background: var(--color-primary) !important;
+  color: var(--color-on-primary) !important;
+  padding: 14px 20px !important;
+  font-family: var(--font-body);
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  border: none !important;
+  text-align: center;
+}
+
+section#contact > table[width="60%"] tr {
+  border-bottom: 1.5px solid #E2D5B8;
+  transition: background 0.15s ease;
+}
+
+section#contact > table[width="60%"] tr:last-child {
+  border-bottom: none;
+}
+
+section#contact > table[width="60%"] tr:hover {
+  background: var(--color-neutral) !important;
+}
+
+section#contact > table[width="60%"] td {
+  padding: 13px 22px !important;
+  border: none !important;
+  font-size: 0.9rem;
+  color: var(--color-primary);
+  background: transparent;
+}
+
+section#contact > table[width="60%"] td:first-child {
+  font-family: var(--font-body);
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--color-secondary);
+  width: 26%;
+  background: rgba(245, 233, 207, 0.5);
+}
+
+/* ============================================================
+   FOOTER
+   ============================================================ */
+footer {
+  background: var(--color-primary);
+  color: var(--color-on-primary);
+  padding: var(--sp-xl) var(--sp-xl) 0;
+}
+
+footer > br:first-child { display: none; }
+
+footer > table {
+  width: 100% !important;
+  border: none !important;
+  border-collapse: separate !important;
+}
+
+footer > table > tbody > tr > td {
+  border: none !important;
+  padding: 0 var(--sp-lg) 48px 0 !important;
+  vertical-align: top;
+  background: transparent !important;
+}
+
+footer > table > tbody > tr > td:last-child {
+  padding-right: 0 !important;
+}
+
+/* Brand */
+footer > table > tbody > tr > td:first-child b {
+  font-family: var(--font-display);
+  font-size: 1.4rem;
+  font-weight: 400;
+  color: var(--color-on-primary);
+  letter-spacing: -0.01em;
+  display: block;
+  margin-bottom: 14px;
+}
+
+footer > table > tbody > tr > td:first-child {
+  font-size: 0.92rem;
+  line-height: 1.7;
+  color: rgba(252, 243, 220, 0.65);
+}
+
+footer > table > tbody > tr > td:first-child small {
+  color: rgba(252, 243, 220, 0.4);
+  font-size: 0.78rem;
+  display: block;
+  margin-top: 18px;
+}
+
+/* Column headings */
+footer td b:first-child {
+  display: block;
+  font-family: var(--font-body);
+  font-size: 0.72rem;
+  font-weight: 700;
+  color: var(--color-on-primary);
+  margin-bottom: 18px;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  opacity: 0.55;
+}
+
+/* Quick Links */
+footer > table > tbody > tr > td:nth-child(2) a {
+  display: block;
+  font-size: 0.9rem;
+  color: rgba(252, 243, 220, 0.7);
+  margin-bottom: 10px;
+  transition: color 0.15s ease, padding-left 0.15s ease;
+}
+
+footer > table > tbody > tr > td:nth-child(2) a:hover {
+  color: var(--color-tertiary);
+  padding-left: 5px;
+}
+
+/* Cuisines */
+footer > table > tbody > tr > td:nth-child(3) {
+  font-size: 0.9rem;
+  color: rgba(252, 243, 220, 0.7);
+  line-height: 2.1;
+}
+
+/* Social media */
+footer > table > tbody > tr > td:nth-child(4) a {
+  display: inline-block;
+  margin-right: 8px;
+  margin-bottom: 8px;
+  transition: transform 0.18s ease, opacity 0.18s ease;
+}
+
+footer > table > tbody > tr > td:nth-child(4) a img {
+  width: 40px !important;
+  height: 40px !important;
+  border-radius: var(--radius-sm);
+  border: 1px solid rgba(252, 243, 220, 0.15);
+  display: block;
+}
+
+footer > table > tbody > tr > td:nth-child(4) a:hover {
+  transform: translateY(-4px);
+  opacity: 0.85;
+}
+
+footer > table > tbody > tr > td:nth-child(4) small {
+  display: block;
+  margin-top: 14px;
+  font-size: 0.82rem;
+  color: rgba(252, 243, 220, 0.45);
+  line-height: 1.9;
+}
+
+footer > table > tbody > tr > td:nth-child(4) small a {
+  color: var(--color-tertiary);
+  display: inline;
+  margin: 0;
+}
+
+footer > table > tbody > tr > td:nth-child(4) small a:hover {
+  text-decoration: underline;
+}
+
+footer > hr {
+  border: none !important;
+  border-top: 1px solid rgba(252, 243, 220, 0.12) !important;
+  display: block !important;
+  margin: 0;
+}
+
+footer > p {
+  text-align: center;
+  padding: 18px 0;
+  font-size: 0.8rem;
+  color: rgba(252, 243, 220, 0.35);
+}
+
+footer > p small { font-size: 0.8rem; }
+
+footer > p a {
+  color: rgba(252, 243, 220, 0.5);
+  transition: color 0.15s ease;
+}
+
+footer > p a:hover { color: var(--color-tertiary); }
+footer > br:last-child { display: none; }
+
+/* ============================================================
+   SCROLLBAR
+   ============================================================ */
+::-webkit-scrollbar          { width: 5px; }
+::-webkit-scrollbar-track    { background: var(--color-neutral); }
+::-webkit-scrollbar-thumb    { background: var(--color-secondary); border-radius: 4px; }
+::-webkit-scrollbar-thumb:hover { background: var(--color-primary); }
+
+/* ============================================================
+   SELECTION
+   ============================================================ */
+::selection {
+  background: var(--color-tertiary);
+  color: var(--color-on-primary);
+}
+
+/* ============================================================
+   RESPONSIVE
+   ============================================================ */
+@media (max-width: 960px) {
+  nav { padding: 0 var(--sp-lg); }
+  nav a { font-size: 0.72rem; padding: 6px 10px; }
+
+  section#home { padding: 56px var(--sp-lg) 48px; }
+  section#home h1 { font-size: 2.8rem; }
+
+  section#best-sellers,
+  section#best-restaurants,
+  section#top-restaurants,
+  section#contact,
+  section#about { padding: 48px var(--sp-lg); }
+
+  section#best-sellers > table[width="90%"] > tbody,
+  section#best-sellers > table[width="90%"] > tbody > tr,
+  section#best-restaurants > table[width="90%"] > tbody,
+  section#best-restaurants > table > tbody > tr {
+    flex-direction: column;
+    gap: var(--sp-md);
+  }
+
+  section#contact > table[width="50%"] { width: 98% !important; }
+  section#contact > table[width="60%"] { width: 98% !important; }
+  section#about table { width: 98% !important; }
+  section#top-restaurants > table[width="85%"] { width: 100% !important; font-size: 0.82rem; }
+
+  footer { padding: 40px var(--sp-lg) 0; }
+  footer > table > tbody > tr {
+    display: flex;
+    flex-direction: column;
+  }
+  footer > table > tbody > tr > td {
+    width: 100% !important;
+    padding: 0 0 28px 0 !important;
+  }
+}
